@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mp215-api
+  labels:
+    app: mp215-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mp215-api
+  template:
+    metadata:
+      labels:
+        app: mp215-api
+    spec:
+      containers:
+      - name: mp215-api
+        image: mp215-api:1.0
+        ports:
+        - containerPort: 8000
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 15

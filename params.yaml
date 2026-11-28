@@ -1,0 +1,30 @@
+raw_data:
+  train_path: "data/raw/train.csv"
+  later_path: "data/raw/later.csv"
+  holdout_path: "data/raw/holdout_features.csv"
+
+processed_data:
+  train_clean_path: "data/processed/train_clean.csv"
+
+features:
+  numeric:
+    - items_in_order
+    - aisle_distance_m
+    - picker_exp_months
+    - shelf_height_m
+    - shift_hour
+    - order_weight_kg
+  categorical:
+    - zone_type
+    - shift
+  target: pick_seconds
+
+model:
+  name: "warehouse_pick_model"
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "warehouse_pick_prediction"
+  save_path: "models/model.joblib"
+
+monitoring:
+  psi_bins: 10
+  promotion_threshold: 0.12
