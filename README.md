@@ -217,14 +217,14 @@ The project maintains at least three experiment runs. Each run logs:
 **Best recorded run ID:**
 
 ```text
-ab07ebe2cced49b9aa2d195e8b5ec9b3
+97e29bdc517b4fec89f71018cd5d0500
 ```
 
 **Registered model:** `warehouse_pick_model`
 
 The MLflow Model Registry contains versions 1 and 2. The selected production model is assigned the `champion` alias.
 
-**Current champion:** Version 2
+**Current champion:** Version 10
 
 The champion model, including its preprocessing pipeline, is saved at:
 
@@ -259,9 +259,9 @@ The v1 model was evaluated on `later.csv`, with MAE calculated separately for ea
 
 | Shift | MAE |
 |---|---:|
-| Morning | 22.3737 |
-| Evening | 24.2491 |
-| Night | 150.0597 |
+| Morning | 16.9405 |
+| Evening | 16.5020 |
+| Night | 114.7455 |
 
 **Worst-served group:** Night shift
 
@@ -281,9 +281,9 @@ Both v1 and v2 were evaluated on the same final 30%.
 | Model | Evaluation MAE |
 |---|---:|
 | v1 | 39.6178 |
-| v2 | 23.1961 |
+| v2 | 31.4207 |
 
-**MAE improvement:** Approximately 41.45%
+**MAE improvement:** Approximately 20%
 
 **Promotion threshold:** v2 must achieve at least 12% lower MAE than v1.
 
