@@ -12,6 +12,10 @@ import json
 
 import pandas as pd
 
+from src.config import load_params
+
+params = load_params()
+
 # These paths match the required MP215 repository layout.
 TRAIN_FILE = Path("data/raw/train.csv")
 LATER_FILE = Path("data/raw/later.csv")

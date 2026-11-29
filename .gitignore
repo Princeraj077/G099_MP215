@@ -19,3 +19,6 @@ mlruns/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Raw Data
+data/raw/
