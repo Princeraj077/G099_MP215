@@ -287,3 +287,165 @@ Every member should commit their own contributions using their own GitHub accoun
 ---
 
 **Note:** The README documents the team's current implementation and agreed project structure. `PROBLEM.md` and `STUDENT_HANDBOOK.md` remain the authoritative references for exact client requirements and submission rules.
+
+
+## 8. Model Lead — Implementation Results
+
+This section records the completed Model Lead work. It supplements the project plan and team progress documented above without replacing the existing sections.
+
+### Model Training
+
+Training used the cleaned dataset:
+
+`data/processed/train_clean.csv`
+
+Three regression models were evaluated using Mean Absolute Error (MAE). A lower MAE indicates better performance.
+
+| Model | MAE |
+|---|---:|
+| `LinearRegression` | 14.6062 |
+| `GradientBoostingRegressor` | 16.1287 |
+| `RandomForestRegressor` | 21.0699 |
+
+**Selected model:** `LinearRegression`
+
+**Validation MAE:** `14.6062`
+
+### MLflow Experiment Tracking and Model Registry
+
+MLflow was configured to use a local SQLite tracking database:
+
+```python
+mlflow.set_tracking_uri("sqlite:///mlflow.db")
+```
+
+**Experiment name:** `warehouse_pick_prediction`
+
+MLflow tracking includes:
+
+- Parameters
+- Metrics
+- Artifacts
+- Training data SHA-256 hash
+- Multiple experimental runs
+
+**Best run ID:**
+
+```text
+ab07ebe2cced49b9aa2d195e8b5ec9b3
+```
+
+**Registered model:** `warehouse_pick_model`
+
+The MLflow Model Registry contains:
+
+- Version 1 registered
+- Version 2 registered
+- `champion` alias configured
+
+**Current champion:** Version 2
+
+The champion model and its preprocessing pipeline are saved at:
+
+```text
+models/model.joblib
+```
+
+### Drift Monitoring
+
+Population Stability Index (PSI) was calculated for each numeric feature using 10 bins. The comparison was between the cleaned training dataset (`train_clean.csv`) and `later.csv`.
+
+| Feature | PSI |
+|---|---:|
+| `items_in_order` | 2.6894 |
+| `aisle_distance_m` | 0.0839 |
+| `picker_exp_months` | 0.0223 |
+| `shelf_height_m` | 0.0821 |
+| `shift_hour` | 0.0209 |
+| `order_weight_kg` | 0.1151 |
+
+**Most drifted feature:** `items_in_order`
+
+**PSI:** `2.6894`
+
+### Performance Monitoring
+
+Version 1 (v1) was evaluated on `later.csv`. MAE was calculated separately for each shift.
+
+| Shift | MAE |
+|---|---:|
+| Morning | 22.3737 |
+| Evening | 24.2491 |
+| Night | 150.0597 |
+
+**Worst-served group:** Night shift
+
+### Retraining and Model Promotion
+
+The later dataset was sorted by date before creating the retraining and evaluation splits.
+
+**Retraining data:**
+- All rows from `data/processed/train_clean.csv`
+- The first 70% of date-sorted `later.csv`
+
+**Evaluation data:**
+- The last 30% of date-sorted `later.csv`
+
+The v1 and v2 models were compared on the same evaluation split.
+
+| Model version | MAE |
+|---|---:|
+| v1 | 39.6178 |
+| v2 | 23.1961 |
+
+**MAE improvement:** `41.45%`
+
+**Promotion rule:** Promote a new model if its MAE improvement is at least 12%.
+
+**Promotion decision:** `PROMOTE V2`
+
+**Current champion:** Version 2
+
+The v2 model met the promotion threshold and was selected as the champion.
+
+### Holdout Prediction
+
+The champion model was used to generate predictions for:
+
+```text
+data/raw/holdout_features.csv
+```
+
+The predictions were saved to:
+
+```text
+predictions/holdout_predictions.csv
+```
+
+The output contains exactly two columns:
+
+```csv
+record_id,prediction
+```
+
+One prediction was generated for every holdout record (250 records).
+
+### Model Lead Deliverables
+
+The following Model Lead tasks have been completed:
+
+- Model training and comparison
+- Model evaluation using MAE
+- Preprocessing and model pipeline saving
+- MLflow experiment tracking
+- MLflow parameter, metric and artifact logging
+- Training data SHA-256 tracking
+- MLflow model registration and versioning
+- `champion` alias configuration
+- PSI-based drift monitoring
+- Shift-wise MAE performance monitoring
+- Retraining workflow
+- Model promotion decision
+- Holdout prediction generation
+- Model-related findings and monitoring results
+
