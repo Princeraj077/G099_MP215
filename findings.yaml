@@ -1,3 +1,6 @@
+```yaml
+# MP215 findings — finalized after data cleaning, model training, and monitoring
+
 group_id: "G099"
 problem_id: "MP215"
 
@@ -55,14 +58,14 @@ monitoring:
   most_drifted_feature: "items_in_order"
 
   mae_by_group:
-    Morning: 22.3737
-    Evening: 24.2491
-    Night: 150.0597
+    'Morning': 22.3737
+    'Evening': 24.2491
+    'Night': 150.0597
 
   worst_served_group: "Night"
 
   mae_v1_on_check: 39.61784982483552
-
   mae_v2_on_check: 23.1960569464763
 
   decision: "promote"
+```

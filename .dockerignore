@@ -9,3 +9,8 @@ __pycache__
 htmlcov
 *.ipynb
 data/raw/*.csv
+mlflow.db
+models/mlflow.db
+data/
+tests/
+mlruns/
