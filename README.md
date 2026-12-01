@@ -25,7 +25,7 @@ The project-specific requirements are documented in `PROBLEM.md`, the group deta
 |---|---|---|---|
 | S24CSEU2188 | Saurabh Lodha | Data Lead & Service Lead | Data investigation, cleaning, preprocessing, FastAPI implementation, model integration, request validation and API testing |
 | S24CSEU2179 | Prince Raj Verma | Model Lead | Model training, evaluation, MLflow tracking, model registration, drift monitoring, retraining and holdout predictions |
-| S24CSEU1687 | Ohm Gupta | Ops Lead | Docker configuration, GitHub Actions CI, structured JSON logging and Kubernetes configuration |
+| S24CSEU1687 | Ohm Gupta | Ops Lead | Docker configuration, GitHub Actions CI and Kubernetes configuration |
 
 Every member is expected to commit using their own GitHub account, understand the complete MLOps pipeline and explain their contribution during the individual viva.
 
