@@ -1,4 +1,3 @@
-
 group_id: "G099"
 problem_id: "MP215"
 
@@ -40,12 +39,9 @@ data_issues:
 
 tracking:
   experiment_name: "warehouse_pick_prediction"
-
-  best_run_id: "ab07ebe2cced49b9aa2d195e8b5ec9b3"
-
+  best_run_id: "77352fc36bb94881a4848597e7c5e7bc"
   registered_model_name: "warehouse_pick_model"
-
-  champion_version: 2
+  champion_version: 10
 
 monitoring:
   psi:
@@ -59,14 +55,13 @@ monitoring:
   most_drifted_feature: "items_in_order"
 
   mae_by_group:
-    Morning: 22.3737
-    Evening: 24.2491
-    Night: 150.0597
+    Morning: 16.9405
+    Evening: 16.5020
+    Night: 114.7455
 
   worst_served_group: "Night"
 
-  mae_v1_on_check: 39.61784982483552
-
-  mae_v2_on_check: 23.1960569464763
+  mae_v1_on_check: 39.6178
+  mae_v2_on_check: 31.4207
 
   decision: "promote"
