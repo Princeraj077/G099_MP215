@@ -1,4 +1,3 @@
-```yaml
 # MP215 findings — finalized after data cleaning, model training, and monitoring
 
 group_id: "G099"
@@ -68,4 +67,3 @@ monitoring:
   mae_v2_on_check: 31.4207
 
   decision: "promote"
-```
